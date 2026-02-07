@@ -1,0 +1,8 @@
+#!/bin/bash
+# Project : LXC G-World Tools
+# Script  : lxc-list
+# Purpose : List containers and IP addresses
+# License : DAL-1.0
+
+lxc list
+

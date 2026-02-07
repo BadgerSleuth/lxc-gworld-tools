@@ -1,0 +1,22 @@
+#!/bin/bash
+# Project : LXC G-World Tools
+# Script  : mklxc
+# Purpose : Create and start a new LXC container
+# License : DAL-1.0
+
+set -e
+
+CT_NAME="$1"
+MEM_FILE="$HOME/.gworld/.last_ct"
+
+[ -z "$CT_NAME" ] && {
+  echo "❌ Container name required"
+  exit 1
+}
+
+echo "🚀 Creating container: $CT_NAME"
+lxc launch ubuntu:22.04 "$CT_NAME"
+
+echo "$CT_NAME" > "$MEM_FILE"
+echo "✅ Container '$CT_NAME' created and started"
+

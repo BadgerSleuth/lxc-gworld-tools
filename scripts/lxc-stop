@@ -1,0 +1,16 @@
+#!/bin/bash
+# Project : LXC G-World Tools
+# Script  : lxc-stop
+# Purpose : Stop a container
+# License : DAL-1.0
+
+CT_NAME="$1"
+
+[ -z "$CT_NAME" ] && {
+  echo "❌ Container name required"
+  exit 1
+}
+
+lxc stop "$CT_NAME"
+echo "⏹️ Container '$CT_NAME' stopped"
+

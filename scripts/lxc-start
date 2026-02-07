@@ -1,0 +1,18 @@
+#!/bin/bash
+# Project : LXC G-World Tools
+# Script  : lxc-start
+# Purpose : Start an existing container
+# License : DAL-1.0
+
+CT_NAME="$1"
+MEM_FILE="$HOME/.gworld/.last_ct"
+
+[ -z "$CT_NAME" ] && {
+  echo "❌ Container name required"
+  exit 1
+}
+
+lxc start "$CT_NAME"
+echo "$CT_NAME" > "$MEM_FILE"
+echo "▶️ Container '$CT_NAME' started"
+

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Project : LXC G-World Tools
+# Script  : lxc-rm
+# Purpose : Remove a container (force)
+# License : DAL-1.0
+
+CT_NAME="$1"
+
+[ -z "$CT_NAME" ] && {
+  echo "❌ Container name required"
+  exit 1
+}
+
+lxc delete "$CT_NAME" --force
+echo "🗑️ Container '$CT_NAME' removed"
+

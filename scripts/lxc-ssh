@@ -1,0 +1,22 @@
+#!/bin/bash
+# Project : LXC G-World Tools
+# Script  : lxc-ssh
+# Purpose : Install and configure SSH access
+# License : DAL-1.0
+
+CT_NAME="$1"
+
+[ -z "$CT_NAME" ] && {
+  echo "❌ Container name required"
+  exit 1
+}
+
+echo "🔧 Installing SSH on '$CT_NAME'"
+lxc exec "$CT_NAME" -- apt update
+lxc exec "$CT_NAME" -- apt install -y openssh-server
+
+lxc exec "$CT_NAME" -- systemctl enable ssh
+lxc exec "$CT_NAME" -- systemctl start ssh
+
+echo "✅ SSH enabled on '$CT_NAME'"
+

@@ -1,0 +1,67 @@
+#!/bin/bash
+# Project : LXC G-World Tools
+# Script  : lxc
+# Purpose : Main dispatcher and user interface
+# License : DAL-1.0
+
+BASE_DIR="$HOME/.gworld"
+MEM_FILE="$BASE_DIR/.last_ct"
+
+show_help() {
+cat <<EOF
+========================================================
+ LXC G-WORLD MANAGER -- HELP
+========================================================
+
+AVAILABLE COMMANDS :
+
+ mklxc [name]      : Create and start a new container
+ lxc-start [name]  : Start an existing container
+ lxc-stop [name]   : Stop a container
+ lxc-list          : List containers and their IPs
+ lxc-go [name]     : Enter a container (default: last)
+ lxc-rm [name]     : Remove a container (force)
+ lxc-ssh [name]    : Install / configure SSH & root
+
+ Last active container :
+ $(cat "$MEM_FILE" 2>/dev/null)
+
+========================================================
+EOF
+}
+
+ACTION="$1"
+CT_NAME="$2"
+
+case "$ACTION" in
+    ""|-h|--help)
+        show_help
+        ;;
+    mklxc)
+        "$BASE_DIR/mklxc" "$CT_NAME"
+        ;;
+    lxc-start)
+        "$BASE_DIR/lxc-start" "$CT_NAME"
+        ;;
+    lxc-stop)
+        "$BASE_DIR/lxc-stop" "$CT_NAME"
+        ;;
+    lxc-list)
+        "$BASE_DIR/lxc-list"
+        ;;
+    lxc-go)
+        "$BASE_DIR/lxc-go" "$CT_NAME"
+        ;;
+    lxc-rm)
+        "$BASE_DIR/lxc-rm" "$CT_NAME"
+        ;;
+    lxc-ssh)
+        "$BASE_DIR/lxc-ssh" "$CT_NAME"
+        ;;
+    *)
+        echo "❌ Unknown command: $ACTION"
+        echo "👉 Use: lxc -h"
+        exit 1
+        ;;
+esac
+
